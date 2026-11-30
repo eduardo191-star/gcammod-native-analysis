@@ -1,0 +1,162 @@
+name: native-analysis
+
+# Analiza las librerias nativas del APK de GCam construido para el moto g06.
+#
+# Descarga el APK desde el repo del patcher (el circulo de dependencia necesario
+# porque el APK pesa ~1,9 GB), extrae todas las .so, y comprueba contra el ISA
+# real del dispositivo:
+#
+#   - arquitectura y clase ELF
+#   - extensiones de CPU usadas vs extensiones que el Cortex-A75/A55 tiene
+#   - instrucciones que capstone no decodifica (build roto o extension ausente)
+#   - librerias de sistema requeridas (DT_NEEDED) que Android debe proveer
+#
+# Publica el desensamblado y las tablas como artefacto, y hace commit del
+# resultado en analysis/ para que quede versionado.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_run_id:
+        description: "Run de patch-camera.yml cuyo artefacto se analiza (vacio = el mas reciente con exito)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  SOURCE_REPO: eduardo191-star/gcammod-komodo-lagos-patcher
+  SOURCE_WORKFLOW: patch-camera.yml
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install capstone
+        run: pip install --quiet capstone==5.0.7
+
+      - name: Resolve source run and artifact
+        id: art
+        env:
+          GH_TOKEN: ${{ secrets.SOURCE_TOKEN }}
+          RUN_ID: ${{ github.event.inputs.apk_run_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RUN_ID:-}" ]; then
+            RUN_ID=$(gh api "repos/$SOURCE_REPO/actions/workflows/$SOURCE_WORKFLOW/runs?per_page=20" \
+              -q '[.workflow_runs[] | select(.conclusion=="success")][0].id')
+          fi
+          echo "run=$RUN_ID" >> "$GITHUB_OUTPUT"
+          ID=$(gh api "repos/$SOURCE_REPO/actions/runs/$RUN_ID/artifacts" \
+            -q '.artifacts[] | select(.name=="patched-apk") | .id')
+          echo "artifact=$ID" >> "$GITHUB_OUTPUT"
+          SHA=$(gh api "repos/$SOURCE_REPO/actions/runs/$RUN_ID" -q '.head_sha')
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "Analizando $SOURCE_REPO run $RUN_ID (sha $SHA), artefacto $ID"
+
+      - name: Download APK
+        env:
+          GH_TOKEN: ${{ secrets.SOURCE_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl -sSL -C - --retry 10 --retry-delay 5 --retry-all-errors \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$SOURCE_REPO/actions/artifacts/${{ steps.art.outputs.artifact }}/zip" \
+            -o work/apk.zip
+          cd work && unzip -o -q apk.zip && ls -lh *.apk
+          sha256sum *.apk
+
+      - name: Extract native libraries
+        run: |
+          set -euo pipefail
+          APK=$(ls work/*.apk | head -1)
+          mkdir -p work/libs
+          python3 - "$APK" <<'PY'
+          import sys, zipfile, os
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              for i in z.infolist():
+                  if i.filename.startswith("lib/") and i.filename.endswith(".so"):
+                      parts = i.filename.split("/")
+                      abi, name = parts[1], parts[-1]
+                      d = os.path.join("work/libs", abi)
+                      os.makedirs(d, exist_ok=True)
+                      with open(os.path.join(d, name), "wb") as fh:
+                          fh.write(z.read(i.filename))
+          for abi in sorted(os.listdir("work/libs")):
+              print(abi, len(os.listdir(os.path.join("work/libs", abi))))
+          PY
+
+      - name: Analyse every ABI present
+        run: |
+          set -euo pipefail
+          for abi in work/libs/*; do
+            [ -d "$abi" ] || continue
+            echo "=== $abi"
+            mkdir -p "report/$(basename "$abi")"
+            python3 tools/analyze_native.py \
+              --libs "$abi" \
+              --out "report/$(basename "$abi")" \
+              --asm-limit-mb 8
+          done
+          echo "--- resumen de tamano"
+          du -sh report
+          ls -la report/*
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-analysis
+          path: report/
+          if-no-files-found: error
+
+      - name: Commit results to the repository
+        run: |
+          set -euo pipefail
+          git config user.name "gcammod-ci"
+          git config user.email "gcammod-ci@users.noreply.github.com"
+          mkdir -p analysis
+          rsync -a --delete report/ analysis/native/
+          {
+            echo "# Analisis de librerias nativas"
+            echo
+            echo "Generado por \`.github/workflows/native-analysis.yml\`."
+            echo
+            echo "Origen: \`$SOURCE_REPO\`, run ${{ steps.art.outputs.run }},"
+            echo "commit \`${{ steps.art.outputs.sha }}\`."
+            echo
+            echo "El ISA de referencia es el del moto g06 (MT6768): aarch64,"
+            echo "ARMv8.2-A (Cortex-A75 + Cortex-A55), API 35, sin SVE, SVE2, i8mm,"
+            echo "bf16, sha3, sm4 ni PAC."
+            echo
+            echo "## Ficheros"
+            echo
+            echo "| fichero | contenido |"
+            echo "|---|---|"
+            echo "| \`summary.tsv\` | tamano, instrucciones y lineas desensambladas |"
+            echo "| \`features.tsv\` | extensiones de CPU usadas y si el movil las tiene |"
+            echo "| \`needed.tsv\` | dependencias DT_NEEDED de cada libreria |"
+            echo "| \`problems.txt\` | fallos encontrados |"
+            echo "| \`asm/*.asm\` | desensamblado de las librerias de hasta 8 MB |"
+          } > analysis/native/README.md
+          git add analysis
+          if git diff --cached --quiet; then
+            echo "Sin cambios en el analisis"
+            exit 0
+          fi
+          git commit -m "native analysis for ${{ steps.art.outputs.sha }} [skip ci]"
+          git push
