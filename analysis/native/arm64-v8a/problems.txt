@@ -1,0 +1,55 @@
+libarcore_sdk_c.so usa ssbs
+libarcore_sdk_jni.so usa ssbs
+libarcore_sdk_jni.so usa paca
+libbrotli.so usa ssbs
+libbrotli.so usa paca
+libc2pajni.so usa ssbs
+libc2pajni.so usa sha3
+libc2pajni.so usa paca
+libc2pajni.so: 351049 instrucciones no decodificadas
+libcyclops.so usa ssbs
+libcyclops.so usa paca
+libeglimage.so usa ssbs
+libeglimage.so usa paca
+libgcastartup.so usa ssbs
+libgcastartup.so usa sve
+libgcastartup.so usa paca
+libgcastartup.so: 5736106 instrucciones no decodificadas
+libhotshot_object_detector_jni.so usa ssbs
+libhotshot_object_detector_jni.so usa sve
+libhotshot_object_detector_jni.so usa i8mm
+libhotshot_object_detector_jni.so usa paca
+libhotshot_object_detector_jni.so: 1813691 instrucciones no decodificadas
+libimage.so usa paca
+libimage.so usa ssbs
+libl2l_video_processor_utils_jni.so usa ssbs
+libl2l_video_processor_utils_jni.so usa paca
+liblanguage_id_l2c_jni.so usa ssbs
+liblanguage_id_l2c_jni.so usa paca
+liblightcycle.so usa ssbs
+liblightcycle.so usa paca
+libnative_crash_handler_jni.so usa ssbs
+libnative_crash_handler_jni.so usa paca
+libnative_crash_handler_jni.so: 3645 instrucciones no decodificadas
+liboliveoil.so usa paca
+liboliveoil.so usa ssbs
+libsaliency_predictor_jni.so usa ssbs
+libsaliency_predictor_jni.so usa i8mm
+libsaliency_predictor_jni.so usa paca
+libsaliency_predictor_jni.so: 352384 instrucciones no decodificadas
+libsegmentation_predictor_jni.so usa ssbs
+libsegmentation_predictor_jni.so usa i8mm
+libsegmentation_predictor_jni.so usa paca
+libsegmentation_predictor_jni.so: 351883 instrucciones no decodificadas
+libsmartcapture_native.so usa ssbs
+libsmartcapture_native.so usa i8mm
+libsmartcapture_native.so usa paca
+libsmartcapture_native.so: 199459 instrucciones no decodificadas
+libspeechenhancer_jni_avenhrealtimenative.so usa ssbs
+libspeechenhancer_jni_avenhrealtimenative.so usa sve
+libspeechenhancer_jni_avenhrealtimenative.so usa sha3
+libspeechenhancer_jni_avenhrealtimenative.so usa i8mm
+libspeechenhancer_jni_avenhrealtimenative.so usa paca
+libspeechenhancer_jni_avenhrealtimenative.so: 386526 instrucciones no decodificadas
+libtonemap.so usa ssbs
+libtonemap.so usa paca
