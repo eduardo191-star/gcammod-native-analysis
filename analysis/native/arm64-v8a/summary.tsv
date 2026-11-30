@@ -1,23 +1,23 @@
-lib	MB	exec_MB	insns	undecoded	asm_lines	machine
-libandroidx.graphics.path.so	0.01	0.01	2088	0	2088	aarch64
-libannexbtoavcc.so	0.02	0.00	151	0	151	aarch64
-libarcore_sdk_c.so	0.10	0.02	4712	0	4712	aarch64
-libarcore_sdk_jni.so	0.14	0.07	17190	0	17190	aarch64
-libbrotli.so	0.19	0.04	9914	0	9914	aarch64
-libc2pajni.so	5.73	4.00	1048401	351049	200000	aarch64
-libcyclops.so	5.28	4.03	1057165	0	200000	aarch64
-libeglimage.so	0.34	0.22	58545	0	58545	aarch64
-libgcastartup.so	202.93	84.62	22183413	5736106	0	aarch64
-libhotshot_object_detector_jni.so	31.42	12.79	3352288	1813691	0	aarch64
-libimage.so	0.17	0.09	23086	0	23086	aarch64
-libl2l_video_processor_utils_jni.so	1.43	1.05	275601	0	200000	aarch64
-liblanguage_id_l2c_jni.so	0.99	0.79	206161	0	200000	aarch64
-liblightcycle.so	5.14	4.02	1054410	0	200000	aarch64
-libnative_crash_handler_jni.so	0.05	0.03	7470	3645	3825	aarch64
-libnative_utils_android.so	0.02	0.00	49	0	49	aarch64
-liboliveoil.so	0.07	0.03	8868	0	8868	aarch64
-libsaliency_predictor_jni.so	4.49	2.96	777243	352384	200000	aarch64
-libsegmentation_predictor_jni.so	15.38	2.97	777718	351883	0	aarch64
-libsmartcapture_native.so	16.46	6.54	1715030	199459	0	aarch64
-libspeechenhancer_jni_avenhrealtimenative.so	15.74	12.12	3177982	386526	0	aarch64
-libtonemap.so	0.30	0.18	48488	0	48488	aarch64
+lib	MB	exec_MB	insns	data_words	undecoded	asm_lines	machine
+libandroidx.graphics.path.so	0.01	0.01	2088	0	0	2088	aarch64
+libannexbtoavcc.so	0.02	0.00	151	0	0	151	aarch64
+libarcore_sdk_c.so	0.10	0.02	4712	0	0	4712	aarch64
+libarcore_sdk_jni.so	0.14	0.07	17190	0	0	17190	aarch64
+libbrotli.so	0.19	0.04	9914	0	0	9914	aarch64
+libc2pajni.so	5.73	4.00	1048401	15	0	200000	aarch64
+libcyclops.so	5.28	4.03	1057165	0	0	200000	aarch64
+libeglimage.so	0.34	0.22	58545	0	0	58545	aarch64
+libgcastartup.so	202.93	84.62	22183413	1236	0	0	aarch64
+libhotshot_object_detector_jni.so	31.42	12.79	3352288	1225	0	0	aarch64
+libimage.so	0.17	0.09	23086	0	0	23086	aarch64
+libl2l_video_processor_utils_jni.so	1.43	1.05	275601	0	0	200000	aarch64
+liblanguage_id_l2c_jni.so	0.99	0.79	206161	0	0	200000	aarch64
+liblightcycle.so	5.14	4.02	1054410	0	0	200000	aarch64
+libnative_crash_handler_jni.so	0.05	0.03	7470	1	0	7469	aarch64
+libnative_utils_android.so	0.02	0.00	49	0	0	49	aarch64
+liboliveoil.so	0.07	0.03	8868	0	0	8868	aarch64
+libsaliency_predictor_jni.so	4.49	2.96	777243	1225	0	200000	aarch64
+libsegmentation_predictor_jni.so	15.38	2.97	777718	1225	0	0	aarch64
+libsmartcapture_native.so	16.46	6.54	1715030	1225	0	0	aarch64
+libspeechenhancer_jni_avenhrealtimenative.so	15.74	12.12	3177982	1225	0	0	aarch64
+libtonemap.so	0.30	0.18	48488	0	0	48488	aarch64

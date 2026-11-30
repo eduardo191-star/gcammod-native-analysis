@@ -2,8 +2,8 @@
 
 Generado por `.github/workflows/native-analysis.yml`.
 
-Origen: `eduardo191-star/gcammod-komodo-lagos-patcher`, run 46368819439,
-commit `0c4777e0c165fe1c11fffc40213dcdd44289a0e2`.
+Origen: `eduardo191-star/gcammod-komodo-lagos-patcher`, run 46374398276,
+commit `2ee0a986885d7808e720876077b8849f6721fe79`.
 
 El ISA de referencia es el del moto g06 (MT6768): aarch64,
 ARMv8.2-A (Cortex-A75 + Cortex-A55), API 35, sin SVE, SVE2, i8mm,

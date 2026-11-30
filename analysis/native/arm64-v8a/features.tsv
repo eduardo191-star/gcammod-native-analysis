@@ -1,66 +1,68 @@
-lib	feature	count	available_on_device
-libarcore_sdk_c.so	ssbs	6	NO
-libarcore_sdk_jni.so	lse	2	yes
-libarcore_sdk_jni.so	paca	148	NO
-libarcore_sdk_jni.so	ssbs	2	NO
-libbrotli.so	lse	1	yes
-libbrotli.so	paca	97	NO
-libbrotli.so	ssbs	2	NO
-libc2pajni.so	aes	1519	yes
-libc2pajni.so	paca	4	NO
-libc2pajni.so	sha3	35	NO
-libc2pajni.so	ssbs	1028	NO
-libcyclops.so	lse	7	yes
-libcyclops.so	paca	1293	NO
-libcyclops.so	ssbs	1336	NO
-libeglimage.so	lse	6	yes
-libeglimage.so	paca	1071	NO
-libeglimage.so	ssbs	32	NO
-libgcastartup.so	dotprod	36	yes
-libgcastartup.so	paca	4	NO
-libgcastartup.so	ssbs	7063	NO
-libgcastartup.so	sve	94	NO
-libhotshot_object_detector_jni.so	dotprod	1577	yes
-libhotshot_object_detector_jni.so	i8mm	1128	NO
-libhotshot_object_detector_jni.so	paca	4	NO
-libhotshot_object_detector_jni.so	ssbs	1046	NO
-libhotshot_object_detector_jni.so	sve	71	NO
-libimage.so	lse	2	yes
-libimage.so	paca	90	NO
-libimage.so	ssbs	1	NO
-libl2l_video_processor_utils_jni.so	lse	8	yes
-libl2l_video_processor_utils_jni.so	paca	1220	NO
-libl2l_video_processor_utils_jni.so	ssbs	270	NO
-liblanguage_id_l2c_jni.so	dotprod	454	yes
-liblanguage_id_l2c_jni.so	lse	6	yes
-liblanguage_id_l2c_jni.so	paca	1085	NO
-liblanguage_id_l2c_jni.so	ssbs	156	NO
-liblightcycle.so	lse	7	yes
-liblightcycle.so	paca	1242	NO
-liblightcycle.so	ssbs	1265	NO
-libnative_crash_handler_jni.so	paca	87	NO
-libnative_crash_handler_jni.so	ssbs	9	NO
-liboliveoil.so	lse	1	yes
-liboliveoil.so	paca	39	NO
-liboliveoil.so	ssbs	1	NO
-libsaliency_predictor_jni.so	dotprod	1545	yes
-libsaliency_predictor_jni.so	i8mm	1128	NO
-libsaliency_predictor_jni.so	paca	4	NO
-libsaliency_predictor_jni.so	ssbs	135	NO
-libsegmentation_predictor_jni.so	dotprod	1545	yes
-libsegmentation_predictor_jni.so	i8mm	1128	NO
-libsegmentation_predictor_jni.so	paca	4	NO
-libsegmentation_predictor_jni.so	ssbs	136	NO
-libsmartcapture_native.so	dotprod	2519	yes
-libsmartcapture_native.so	i8mm	1128	NO
-libsmartcapture_native.so	paca	4	NO
-libsmartcapture_native.so	ssbs	875	NO
-libspeechenhancer_jni_avenhrealtimenative.so	dotprod	2519	yes
-libspeechenhancer_jni_avenhrealtimenative.so	i8mm	1128	NO
-libspeechenhancer_jni_avenhrealtimenative.so	paca	4	NO
-libspeechenhancer_jni_avenhrealtimenative.so	sha3	14	NO
-libspeechenhancer_jni_avenhrealtimenative.so	ssbs	1013	NO
-libspeechenhancer_jni_avenhrealtimenative.so	sve	7264	NO
-libtonemap.so	lse	6	yes
-libtonemap.so	paca	1048	NO
-libtonemap.so	ssbs	15	NO
+lib	feature	count	available_on_device	is_problem
+libandroidx.graphics.path.so	fphp	9	desconocido	?
+libarcore_sdk_jni.so	fphp	5	desconocido	?
+libarcore_sdk_jni.so	lse	2	desconocido	?
+libbrotli.so	lse	1	desconocido	?
+libc2pajni.so	aes	1519	desconocido	?
+libc2pajni.so	fphp	1	desconocido	?
+libc2pajni.so	lrcpc	2	desconocido	?
+libc2pajni.so	lse	8	desconocido	?
+libc2pajni.so	sha1	72	desconocido	?
+libc2pajni.so	sha2	56	desconocido	?
+libc2pajni.so	sha3	35	desconocido	?
+libc2pajni.so	sha512	144	desconocido	?
+libcyclops.so	fphp	770	desconocido	?
+libcyclops.so	lse	7	desconocido	?
+libeglimage.so	lse	6	desconocido	?
+libgcastartup.so	asimdfhm	576	desconocido	?
+libgcastartup.so	dotprod	4460	desconocido	?
+libgcastartup.so	fphp	17209	desconocido	?
+libgcastartup.so	i8mm	1128	desconocido	?
+libgcastartup.so	lse	11	desconocido	?
+libgcastartup.so	sha1	72	desconocido	?
+libgcastartup.so	sha3	14	desconocido	?
+libgcastartup.so	sve	10620	desconocido	?
+libhotshot_object_detector_jni.so	asimdfhm	576	desconocido	?
+libhotshot_object_detector_jni.so	dotprod	4456	desconocido	?
+libhotshot_object_detector_jni.so	fphp	2865	desconocido	?
+libhotshot_object_detector_jni.so	i8mm	1128	desconocido	?
+libhotshot_object_detector_jni.so	lse	9	desconocido	?
+libhotshot_object_detector_jni.so	sve	1447	desconocido	?
+libimage.so	fphp	10	desconocido	?
+libimage.so	lse	2	desconocido	?
+libl2l_video_processor_utils_jni.so	lse	8	desconocido	?
+liblanguage_id_l2c_jni.so	dotprod	454	desconocido	?
+liblanguage_id_l2c_jni.so	fphp	98	desconocido	?
+liblanguage_id_l2c_jni.so	lse	6	desconocido	?
+liblightcycle.so	fphp	835	desconocido	?
+liblightcycle.so	lse	7	desconocido	?
+libnative_crash_handler_jni.so	lse	1	desconocido	?
+liboliveoil.so	fphp	4	desconocido	?
+liboliveoil.so	lse	1	desconocido	?
+libsaliency_predictor_jni.so	asimdfhm	576	desconocido	?
+libsaliency_predictor_jni.so	dotprod	4310	desconocido	?
+libsaliency_predictor_jni.so	fphp	319	desconocido	?
+libsaliency_predictor_jni.so	i8mm	1128	desconocido	?
+libsaliency_predictor_jni.so	lse	8	desconocido	?
+libsaliency_predictor_jni.so	sve	1376	desconocido	?
+libsegmentation_predictor_jni.so	asimdfhm	576	desconocido	?
+libsegmentation_predictor_jni.so	dotprod	4310	desconocido	?
+libsegmentation_predictor_jni.so	fphp	354	desconocido	?
+libsegmentation_predictor_jni.so	i8mm	1128	desconocido	?
+libsegmentation_predictor_jni.so	lse	8	desconocido	?
+libsegmentation_predictor_jni.so	sve	1376	desconocido	?
+libsmartcapture_native.so	asimdfhm	576	desconocido	?
+libsmartcapture_native.so	dotprod	4424	desconocido	?
+libsmartcapture_native.so	fphp	1467	desconocido	?
+libsmartcapture_native.so	i8mm	1128	desconocido	?
+libsmartcapture_native.so	lse	8	desconocido	?
+libsmartcapture_native.so	sve	1376	desconocido	?
+libspeechenhancer_jni_avenhrealtimenative.so	asimdfhm	576	desconocido	?
+libspeechenhancer_jni_avenhrealtimenative.so	dotprod	4424	desconocido	?
+libspeechenhancer_jni_avenhrealtimenative.so	fphp	2835	desconocido	?
+libspeechenhancer_jni_avenhrealtimenative.so	i8mm	1128	desconocido	?
+libspeechenhancer_jni_avenhrealtimenative.so	lse	8	desconocido	?
+libspeechenhancer_jni_avenhrealtimenative.so	sha3	14	desconocido	?
+libspeechenhancer_jni_avenhrealtimenative.so	sve	10524	desconocido	?
+libtonemap.so	fphp	4	desconocido	?
+libtonemap.so	lse	6	desconocido	?
